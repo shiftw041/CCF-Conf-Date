@@ -12474,6 +12474,17 @@
     "endDate": "2026-07-23T00:00:00"
   },
   {
+    "title": "SAT",
+    "sub": "CT",
+    "ccfRank": "B",
+    "year": 2027,
+    "link": "https://satisfiability.org/SAT27/",
+    "place": "Barcelona, Spain",
+    "dateString": "July 5-9, 2027",
+    "startDate": "2027-07-05T00:00:00",
+    "endDate": "2027-07-09T00:00:00"
+  },
+  {
     "title": "FOCS",
     "sub": "CT",
     "ccfRank": "A",
