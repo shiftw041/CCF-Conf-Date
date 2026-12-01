@@ -9867,6 +9867,17 @@
     "endDate": "2026-10-09T00:00:00"
   },
   {
+    "title": "ISMAR",
+    "sub": "CG",
+    "ccfRank": "B",
+    "year": 2027,
+    "link": "https://www.ieeeismar.net/2027/",
+    "place": "Kobe, Japan",
+    "dateString": "October 11-15, 2027",
+    "startDate": "2027-10-11T00:00:00",
+    "endDate": "2027-10-15T00:00:00"
+  },
+  {
     "title": "PG",
     "sub": "CG",
     "ccfRank": "B",
