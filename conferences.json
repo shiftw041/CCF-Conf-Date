@@ -1507,6 +1507,17 @@
     "endDate": "2026-08-06T00:00:00"
   },
   {
+    "title": "CHASE",
+    "sub": "MX",
+    "ccfRank": "N",
+    "year": 2027,
+    "link": "https://conferences.computer.org/chase2027/",
+    "place": "Chapel Hill, NC, USA",
+    "dateString": "August 2-5, 2027",
+    "startDate": "2027-08-02T00:00:00",
+    "endDate": "2027-08-05T00:00:00"
+  },
+  {
     "title": "FTC",
     "sub": "MX",
     "ccfRank": "N",
@@ -23249,9 +23260,9 @@
     "year": 2027,
     "link": "https://2027.eacl.org/",
     "place": "Athens, Greece",
-    "dateString": "March 9-14, 2027",
-    "startDate": "2027-03-09T00:00:00",
-    "endDate": "2027-03-14T00:00:00"
+    "dateString": "March 10-12, 2027",
+    "startDate": "2027-03-10T00:00:00",
+    "endDate": "2027-03-12T00:00:00"
   },
   {
     "title": "WACV",
