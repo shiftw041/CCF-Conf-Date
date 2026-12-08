@@ -1227,9 +1227,9 @@
     "year": 2027,
     "link": "https://mlsys.org/",
     "place": "Bellevue, Washington, USA",
-    "dateString": "June 21-25, 2027",
-    "startDate": "2027-06-21T00:00:00",
-    "endDate": "2027-06-25T00:00:00"
+    "dateString": "June 22-24, 2027",
+    "startDate": "2027-06-22T00:00:00",
+    "endDate": "2027-06-24T00:00:00"
   },
   {
     "title": "EMSOFT",
@@ -13629,6 +13629,39 @@
     "endDate": "2026-11-05T00:00:00"
   },
   {
+    "title": "SSTD",
+    "sub": "DB",
+    "ccfRank": "C",
+    "year": 2021,
+    "link": "https://sstd2021.github.io/",
+    "place": "Virtual",
+    "dateString": "August 23-25, 2021",
+    "startDate": "2021-08-23T00:00:00",
+    "endDate": "2021-08-25T00:00:00"
+  },
+  {
+    "title": "SSTD",
+    "sub": "DB",
+    "ccfRank": "C",
+    "year": 2023,
+    "link": "https://sstd2023.github.io/",
+    "place": "Calgary, Alberta, Canada",
+    "dateString": "August 23-25, 2023",
+    "startDate": "2023-08-23T00:00:00",
+    "endDate": "2023-08-25T00:00:00"
+  },
+  {
+    "title": "SSTD",
+    "sub": "DB",
+    "ccfRank": "C",
+    "year": 2025,
+    "link": "https://sstd2025.github.io/",
+    "place": "Osaka, Japan",
+    "dateString": "August 25-27, 2025",
+    "startDate": "2025-08-25T00:00:00",
+    "endDate": "2025-08-27T00:00:00"
+  },
+  {
     "title": "DEXA",
     "sub": "DB",
     "ccfRank": "C",
@@ -14947,6 +14980,17 @@
     "dateString": "June 30 - July 2, 2026",
     "startDate": "2026-06-30T00:00:00",
     "endDate": "2026-07-02T00:00:00"
+  },
+  {
+    "title": "IWQoS",
+    "sub": "NW",
+    "ccfRank": "B",
+    "year": 2027,
+    "link": "https://iwqos2027.ieee-iwqos.org/",
+    "place": "Atlanta, Georgia, United States",
+    "dateString": "June 7-9, 2027",
+    "startDate": "2027-06-07T00:00:00",
+    "endDate": "2027-06-09T00:00:00"
   },
   {
     "title": "CoNEXT",
