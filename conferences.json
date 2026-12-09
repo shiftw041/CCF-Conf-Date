@@ -15664,6 +15664,17 @@
     "endDate": "2026-04-08T00:00:00"
   },
   {
+    "title": "NOSSDAV",
+    "sub": "NW",
+    "ccfRank": "B",
+    "year": 2027,
+    "link": "https://nossdav.org/2027/",
+    "place": "Ghent, Belgium",
+    "dateString": "April 2, 2027",
+    "startDate": "2027-04-02T00:00:00",
+    "endDate": "2027-04-02T00:00:00"
+  },
+  {
     "title": "ICNP",
     "sub": "NW",
     "ccfRank": "B",
