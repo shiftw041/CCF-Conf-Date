@@ -1,0 +1,15 @@
+# Keys match upstream edition IDs. Date-only values preserve the precision of the official schedule.
+issta27:
+  - source: https://conf.researchr.org/dates/issta-2027
+    dates:
+      responseOpen: '2027-03-22'
+      initialDecision: '2027-04-20'
+      revision: '2027-05-20'
+      camera: '2027-07-22'
+aamas27:
+  - track: Main track
+    source: https://warwick.ac.uk/fac/sci/dcs/aamas2027/calls/call-for-main-track/
+    dates:
+      responseOpen: '2026-11-20'
+      accountRegistration: '2026-09-17 23:59:59'
+      camera: '2027-01-25 23:59:59'

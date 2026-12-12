@@ -1,43 +1,173 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Conference Countdown</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <h1>Conference Countdown</h1>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#173f37" />
+    <title>Conf Atlas · CCF 会议日历</title>
+    <!-- Update each asset's version when its contents change. -->
+    <link rel="stylesheet" href="style.css?v=3665ff5823bd" />
+    <script src="main.js?v=b103c28be4d5" defer></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="wrap header-inner">
+        <a class="brand" href="./" aria-label="Conf Atlas 首页" data-en-label="Conf Atlas home"
+          ><i class="brand-mark" aria-hidden="true"></i>Conf Atlas</a
+        >
+        <span class="brand-caption" data-en="CCF Conference Calendar">CCF 会议日历</span>
+        <a
+          class="repo-link"
+          href="https://github.com/shiftw041/CCF-Conf-Date"
+          target="_blank"
+          rel="noopener"
+          >GitHub ↗</a
+        >
+        <button type="button" id="language-toggle" lang="en" aria-label="Switch to English">
+          English
+        </button>
+        <button class="icon-btn" id="theme-toggle" aria-label="切换深色模式" title="切换深色模式">
+          ☾
+        </button>
+      </div>
+    </header>
 
-    <div class="controls-container">
-        <div class="control-group">
-            <label for="search-box">search:</label>
-            <input type="text" id="search-box" placeholder="search by short name (e.g., ISSTA)">
-        </div>
-        <div class="control-group">
-            <label for="filter-sub">filed:</label>
-            <select id="filter-sub">
-                <option value="all">all fileds</option>
-            </select>
-        </div>
-        
-        <div class="control-group">
-            <label for="filter-rank">CCF rank:</label>
-            <select id="filter-rank">
-                <option value="all">all rank</option>
-                </select>
-        </div>
-        <div class="control-group toggles">
-            <button id="layout-toggle">double-column</button>
-            <button id="theme-toggle">🌙</button>
+    <main class="wrap">
+      <div class="page-title">
+        <h1 data-en="Conference agenda">会议日程</h1>
+        <time id="today"></time>
+      </div>
+      <div id="loading" class="message" role="status">正在读取会议日程…</div>
+      <div id="app" hidden>
+        <div class="highlights">
+          <section class="spotlight" aria-labelledby="spot-title">
+            <div class="orbital" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="spot-inner">
+              <div class="eyeline">
+                <span class="signal"></span><span data-en="Next paper deadline">最近投稿截止</span>
+              </div>
+              <div id="spot-content"></div>
             </div>
-    </div>
+          </section>
+          <section class="live-box" aria-labelledby="live-title">
+            <div class="panel-heading">
+              <h2 id="live-title">
+                <i class="live-dot"></i><span data-en="Ongoing conferences">正在开会</span>
+              </h2>
+              <button class="text-action" id="show-live">查看全部 →</button>
+            </div>
+            <div id="live-content"></div>
+          </section>
+        </div>
 
-    <div id="countdown-container" class="single-column">
-        <p>Loading confs data...</p>
-    </div>
+        <div class="tools">
+          <label class="search"
+            ><span aria-hidden="true"></span
+            ><input
+              type="search"
+              id="search-box"
+              aria-label="搜索会议"
+              data-en-label="Search conferences"
+              placeholder="搜索会议简称、全称或地点"
+              data-en-placeholder="Search by name, acronym or location"
+          /></label>
+          <details id="filter-sub" class="multi-filter" name="conference-filter">
+            <summary><span>全部方向</span></summary>
+          </details>
+          <details id="filter-rank" class="multi-filter" name="conference-filter">
+            <summary><span>全部 CCF 等级</span></summary>
+          </details>
+          <label class="zone-label"
+            ><span data-en="Time zone">时区</span>
+            <select id="zone" aria-label="显示时区" data-en-label="Display time zone"></select
+          ></label>
+        </div>
 
-    <button id="scroll-to-top" title="return top">↑</button>
-    <script src="main.js"></script>
-</body>
+        <div class="board">
+          <section class="schedule" id="schedule" aria-label="会议列表" data-en-label="Conference list">
+            <nav class="views" aria-label="日程视图" data-en-label="Agenda views">
+              <button data-view="deadlines" aria-pressed="true" data-en="Deadlines">截止日程</button>
+              <button data-view="live" aria-pressed="false" data-en="Ongoing">正在开会</button>
+              <button data-view="future" aria-pressed="false" data-en="Upcoming">即将开会</button>
+              <button data-view="pending" aria-pressed="false" data-en="Dates TBA">日期待定</button>
+            </nav>
+            <div class="list-controls">
+              <select id="kind" aria-label="日期类型" data-en-label="Milestone type"></select>
+              <button id="clear-day" class="day-chip" hidden></button>
+              <span id="result-count" role="status"></span>
+              <button id="layout-toggle" class="icon-btn" aria-label="切换双列" title="切换双列">
+                ▦
+              </button>
+            </div>
+            <div id="list"></div>
+            <button id="more" hidden data-en="Show more">显示更多</button>
+          </section>
+
+          <aside>
+            <section class="calendar" aria-label="截止月历" data-en-label="Deadline calendar">
+              <div class="panel-heading">
+                <h2 data-en="Deadline calendar">截止月历</h2>
+                <button
+                  id="calendar-toggle"
+                  class="text-action"
+                  aria-expanded="false"
+                  aria-controls="calendar-body"
+                >
+                  展开月历 ↓</button
+                ><button id="calendar-reset" class="text-action" data-en="This month">本月</button>
+              </div>
+              <div id="calendar-body">
+                <div class="calendar-title">
+                  <strong id="month-label"></strong
+                  ><button id="prev" class="icon-btn" aria-label="上个月" data-en-label="Previous month">
+                    ‹</button
+                  ><button id="next" class="icon-btn" aria-label="下个月" data-en-label="Next month">
+                    ›
+                  </button>
+                </div>
+                <div class="weekdays" aria-hidden="true">
+                  <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span
+                  ><span>六</span><span>日</span>
+                </div>
+                <div class="days" id="days"></div>
+                <div class="legend">
+                  <span><i class="paper-dot"></i><span data-en="Paper submissions">全文投稿</span></span
+                  ><span><i class="other-dot"></i><span data-en="Other milestones">其他节点</span></span>
+                </div>
+              </div>
+            </section>
+            <p
+              class="source-note"
+              data-en="Deadlines use the selected time zone. Date-only milestones keep their published date. Conference status follows the calendar day in the selected time zone."
+            >
+              投稿时间按所选时区显示。仅公布日期的节点保留原日期，会期按所选时区的日历日判断。
+            </p>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <footer class="wrap">
+      <span>Conf Atlas</span
+      ><a
+        data-en="Data source · CCFDDL ↗"
+        href="https://github.com/ccfddl/ccf-deadlines"
+        target="_blank"
+        rel="noopener"
+        >数据来源 · CCFDDL ↗</a
+      ><a href="#top" id="to-top" data-en="Back to top ↑">回到顶部 ↑</a>
+    </footer>
+    <dialog id="detail" aria-labelledby="detail-title">
+      <div class="dialog-inner">
+        <button
+          id="close"
+          class="icon-btn close"
+          aria-label="关闭会议详情"
+          data-en-label="Close conference details"
+        >
+          ×
+        </button>
+        <div id="detail-content"></div>
+      </div>
+    </dialog>
+  </body>
 </html>
